@@ -1,0 +1,26 @@
+cabal-version: 2.4
+name:          chipsquirt
+version:       0.1.0
+synopsis:      Per-letter color tinting for HTML headers
+description:
+    Each letter gets its own shade — all within the same dark hue family,
+    shifting by a mathematical rule. Named for Chip Kidd.
+license:       MIT
+author:        Ralph Hutchison
+maintainer:    ralf.hutchison@gmail.com
+category:      Text, Graphics
+build-type:    Simple
+
+library
+    exposed-modules:  Chipsquirt
+    hs-source-dirs:   .
+    default-language: Haskell2010
+    build-depends:    base >= 4.14 && < 5
+
+executable chipsquirt-demo
+    main-is:          Main.hs
+    hs-source-dirs:   .
+    default-language: Haskell2010
+    build-depends:
+        base       >= 4.14 && < 5,
+        chipsquirt

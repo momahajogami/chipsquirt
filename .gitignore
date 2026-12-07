@@ -1,0 +1,11 @@
+demo.html
+__pycache__/
+*.pyc
+dist-newstyle/
+.ghc.environment.*
+*.hi
+*.o
+c/demo
+c/*.o
+c/demo.html
+haskell/demo.html
