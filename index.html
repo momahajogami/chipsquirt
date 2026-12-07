@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chipsquirt</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d0d0d;
+      color: #ccc;
+      font-family: Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: #555;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 4rem;
+    }
+
+    .families {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 4rem;
+      max-width: 800px;
+    }
+
+    .family h2 {
+      font-size: 1.6rem;
+      font-weight: normal;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .family span.label {
+      display: block;
+      font-size: 0.7rem;
+      color: #444;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    button {
+      background: none;
+      border: 1px solid #333;
+      color: #666;
+      padding: 0.4rem 1rem;
+      font-family: Georgia, serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    button:hover, button.active {
+      border-color: #666;
+      color: #aaa;
+    }
+
+    footer {
+      font-size: 0.75rem;
+      color: #333;
+      letter-spacing: 0.1em;
+    }
+
+    footer a {
+      color: #444;
+      text-decoration: none;
+    }
+
+    footer a:hover { color: #888; }
+  </style>
+</head>
+<body>
+
+  <h1 id="title">Chipsquirt</h1>
+  <p class="tagline">per-letter color · design is not decoration</p>
+
+  <div class="families" id="families">
+    <div class="family"><h2>Mathematics</h2><span class="label">violet</span></div>
+    <div class="family"><h2>Navigation</h2><span class="label">teal</span></div>
+    <div class="family"><h2>Candlelight</h2><span class="label">amber</span></div>
+    <div class="family"><h2>Pressured</h2><span class="label">magenta</span></div>
+    <div class="family"><h2>Lapidary</h2><span class="label">slate</span></div>
+    <div class="family"><h2>Patient</h2><span class="label">forest</span></div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-orbit" class="active" onclick="setMode('orbit')">orbit</button>
+    <button id="btn-sine" onclick="setMode('sine')">sine</button>
+    <button id="btn-walk" onclick="setMode('walk')">walk</button>
+    <button id="btn-random" onclick="setMode('random')">random</button>
+    <button onclick="recolor()">recolor</button>
+  </div>
+
+  <footer>
+    <a href="https://github.com/momahajogami/chipsquirt">github</a>
+    &nbsp;·&nbsp;
+    named for Chip Kidd
+  </footer>
+
+  <script src="../javascript/chipsquirt.js"></script>
+  <script>
+    let currentMode = 'orbit';
+
+    const familyOrder = [
+      Chipsquirt.violet,
+      Chipsquirt.teal,
+      Chipsquirt.amber,
+      Chipsquirt.magenta,
+      Chipsquirt.slate,
+      Chipsquirt.forest,
+    ];
+
+    function recolor() {
+      Chipsquirt.colorize(document.getElementById('title'), Chipsquirt.violet, currentMode);
+      document.querySelectorAll('.family h2').forEach((el, i) => {
+        Chipsquirt.colorize(el, familyOrder[i % familyOrder.length], currentMode);
+      });
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-' + mode).classList.add('active');
+      recolor();
+    }
+
+    document.getElementById('title').addEventListener('click', recolor);
+    document.querySelectorAll('.family h2').forEach(el => {
+      el.addEventListener('click', recolor);
+    });
+
+    recolor();
+  </script>
+</body>
+</html>
