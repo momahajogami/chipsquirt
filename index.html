@@ -1270,8 +1270,12 @@ function colorizeCode(lang) {
   var families = { js: codeAmber, python: codePyBlue, haskell: codeHsVio, c: codeCGreen };
   var pre = document.getElementById('pre-' + lang);
   if (pre) {
-    Chipsquirt.colorize(pre, families[lang], 'sine');
-    codeColored[lang] = true;
+    var code = pre.querySelector('code');
+    if (code) {
+      var text = code.textContent;
+      code.innerHTML = Chipsquirt.colorizeText(text, families[lang], 'sine');
+      codeColored[lang] = true;
+    }
   }
 }
 
