@@ -9,159 +9,1289 @@
 
     body {
       background: #0d0d0d;
-      color: #ccc;
+      color: #bbb;
       font-family: Georgia, serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 3rem 2rem;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      border-bottom: 1px solid #1e1e1e;
     }
 
     h1 {
-      font-size: clamp(3rem, 10vw, 7rem);
+      font-size: clamp(3.5rem, 10vw, 7rem);
       font-weight: normal;
       letter-spacing: 0.04em;
-      margin-bottom: 0.5rem;
       cursor: pointer;
       user-select: none;
+      margin-bottom: 0.6rem;
     }
 
     .tagline {
-      font-size: 1rem;
-      color: #555;
-      letter-spacing: 0.15em;
+      font-size: 0.85rem;
+      color: #444;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      margin-bottom: 4rem;
+      margin-bottom: 1.5rem;
     }
 
-    .families {
+    .about {
+      font-size: 1rem;
+      color: #666;
+      max-width: 560px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.7;
+    }
+
+    .about a {
+      color: #555;
+      text-decoration: none;
+      border-bottom: 1px solid #333;
+    }
+
+    .about a:hover { color: #999; border-color: #666; }
+
+    /* ── Mode controls ── */
+    .controls {
       display: flex;
+      gap: 0.5rem;
       flex-wrap: wrap;
-      gap: 2rem;
       justify-content: center;
-      margin-bottom: 4rem;
-      max-width: 800px;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #1a1a1a;
+      background: #0a0a0a;
     }
 
-    .family h2 {
-      font-size: 1.6rem;
-      font-weight: normal;
+    .controls label {
+      font-size: 0.72rem;
+      color: #333;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      align-self: center;
+      margin-right: 0.5rem;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: 1px solid #222;
+      color: #444;
+      padding: 0.35rem 0.9rem;
+      font-family: monospace;
+      font-size: 0.8rem;
       cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: all 0.15s;
+      border-radius: 2px;
+    }
+
+    .ctrl-btn:hover { border-color: #555; color: #999; }
+    .ctrl-btn.active { border-color: #666; color: #ccc; background: #111; }
+
+    /* ── Families showcase ── */
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: #111;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .family-cell {
+      background: #0d0d0d;
+      padding: 1.5rem 1.5rem 1rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .family-cell:hover { background: #111; }
+
+    .family-cell h2 {
+      font-size: 1.3rem;
+      font-weight: normal;
+      margin-bottom: 0.3rem;
       user-select: none;
     }
 
-    .family span.label {
-      display: block;
-      font-size: 0.7rem;
-      color: #444;
-      letter-spacing: 0.12em;
+    .family-cell .fname {
+      font-size: 0.65rem;
+      color: #333;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-top: 0.3rem;
-      text-align: center;
+      font-family: monospace;
     }
 
-    .controls {
+    /* ── Code browser ── */
+    .code-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+    }
+
+    .code-section h3 {
+      font-size: 0.8rem;
+      font-weight: normal;
+      color: #333;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .lang-tabs {
       display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 3rem;
+      gap: 0;
+      border-bottom: 1px solid #1e1e1e;
+      margin-bottom: 1.5rem;
     }
 
-    button {
+    .lang-tab {
       background: none;
-      border: 1px solid #333;
-      color: #666;
-      padding: 0.4rem 1rem;
-      font-family: Georgia, serif;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #444;
+      padding: 0.6rem 1.2rem;
+      font-family: monospace;
       font-size: 0.85rem;
       cursor: pointer;
-      letter-spacing: 0.08em;
-      transition: border-color 0.2s, color 0.2s;
+      letter-spacing: 0.06em;
+      transition: all 0.15s;
+      margin-bottom: -1px;
     }
 
-    button:hover, button.active {
-      border-color: #666;
-      color: #aaa;
+    .lang-tab:hover { color: #888; }
+    .lang-tab.active { color: #ccc; border-bottom-color: #555; }
+
+    .code-pane {
+      display: none;
+    }
+
+    .code-pane.active {
+      display: block;
+    }
+
+    pre {
+      background: #080808;
+      border: 1px solid #1a1a1a;
+      border-radius: 3px;
+      padding: 1.5rem;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: #666;
     }
 
     footer {
-      font-size: 0.75rem;
-      color: #333;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #1a1a1a;
+      font-size: 0.72rem;
+      color: #2a2a2a;
       letter-spacing: 0.1em;
     }
 
-    footer a {
-      color: #444;
-      text-decoration: none;
-    }
-
-    footer a:hover { color: #888; }
+    footer a { color: #333; text-decoration: none; }
+    footer a:hover { color: #666; }
   </style>
 </head>
 <body>
 
+<header>
   <h1 id="title">Chipsquirt</h1>
-  <p class="tagline">per-letter color · design is not decoration</p>
+  <p class="tagline">per-letter color tinting for html headers</p>
+  <p class="about">
+    Each letter gets its own shade — all within the same dark hue family,
+    shifting by a mathematical rule. Barely perceptible at a glance.
+    Quietly alive on inspection. Named for <a href="https://chipkidd.com/" target="_blank">Chip Kidd</a>,
+    who understood that design is not decoration.
+    <br><br>
+    Available in JavaScript, Python, Haskell, and C.
+    <a href="https://github.com/momahajogami/chipsquirt">Source on GitHub →</a>
+  </p>
+</header>
 
-  <div class="families" id="families">
-    <div class="family"><h2>Mathematics</h2><span class="label">violet</span></div>
-    <div class="family"><h2>Navigation</h2><span class="label">teal</span></div>
-    <div class="family"><h2>Candlelight</h2><span class="label">amber</span></div>
-    <div class="family"><h2>Pressured</h2><span class="label">magenta</span></div>
-    <div class="family"><h2>Lapidary</h2><span class="label">slate</span></div>
-    <div class="family"><h2>Patient</h2><span class="label">forest</span></div>
+<div class="controls">
+  <span class="label">mode</span>
+  <button class="ctrl-btn active" id="btn-orbit"  onclick="setMode('orbit')">orbit</button>
+  <button class="ctrl-btn" id="btn-sine"   onclick="setMode('sine')">sine</button>
+  <button class="ctrl-btn" id="btn-walk"   onclick="setMode('walk')">walk</button>
+  <button class="ctrl-btn" id="btn-random" onclick="setMode('random')">random</button>
+  <button class="ctrl-btn" id="btn-us"     onclick="setMode('unit-squared')">unit²</button>
+  <button class="ctrl-btn" id="btn-fp"     onclick="setMode('fourth-power-interval')">x⁴</button>
+  <button class="ctrl-btn" onclick="recolor()">↺ recolor</button>
+</div>
+
+<div class="showcase" id="showcase">
+  <div class="family-cell" onclick="recolor()"><h2 data-family="violet">Mathematics</h2><span class="fname">violet</span></div>
+  <div class="family-cell" onclick="recolor()"><h2 data-family="teal">Navigation</h2><span class="fname">teal</span></div>
+  <div class="family-cell" onclick="recolor()"><h2 data-family="amber">Candlelight</h2><span class="fname">amber</span></div>
+  <div class="family-cell" onclick="recolor()"><h2 data-family="magenta">Pressured</h2><span class="fname">magenta</span></div>
+  <div class="family-cell" onclick="recolor()"><h2 data-family="slate">Lapidary</h2><span class="fname">slate</span></div>
+  <div class="family-cell" onclick="recolor()"><h2 data-family="forest">Patient</h2><span class="fname">forest</span></div>
+</div>
+
+<div class="code-section">
+  <h3>Source Code</h3>
+
+  <div class="lang-tabs">
+    <button class="lang-tab active" onclick="showLang('js')">JavaScript</button>
+    <button class="lang-tab" onclick="showLang('python')">Python</button>
+    <button class="lang-tab" onclick="showLang('haskell')">Haskell</button>
+    <button class="lang-tab" onclick="showLang('c')">C</button>
   </div>
 
-  <div class="controls">
-    <button id="btn-orbit" class="active" onclick="setMode('orbit')">orbit</button>
-    <button id="btn-sine" onclick="setMode('sine')">sine</button>
-    <button id="btn-walk" onclick="setMode('walk')">walk</button>
-    <button id="btn-random" onclick="setMode('random')">random</button>
-    <button onclick="recolor()">recolor</button>
-  </div>
+  <div id="pane-js" class="code-pane active"><pre><code>/**
+ * Chipsquirt — per-letter color tinting for HTML headers.
+ * Named for Chip Kidd, who understood that design is not decoration.
+ *
+ * Usage (ES module):
+ *   import { colorize, teal } from &#x27;./chipsquirt.js&#x27;;
+ *   document.querySelectorAll(&#x27;h1&#x27;).forEach(el =&gt; colorize(el, teal, &#x27;orbit&#x27;));
+ *
+ * Usage (plain script, global Chipsquirt object):
+ *   &lt;script src=&quot;chipsquirt.js&quot;&gt;&lt;/script&gt;
+ *   &lt;script&gt;Chipsquirt.colorize(el, Chipsquirt.teal, &#x27;orbit&#x27;);&lt;/script&gt;
+ */
 
-  <footer>
-    <a href="https://github.com/momahajogami/chipsquirt">github</a>
-    &nbsp;·&nbsp;
-    named for Chip Kidd
-  </footer>
+const PHI  = 1.6180339887;
+const PHI2 = 2.6180339887;
+const FREQ = 0.45;
 
-  <script src="../javascript/chipsquirt.js"></script>
-  <script>
-    let currentMode = 'orbit';
+// ── Color math ────────────────────────────────────────────────────────────────
 
-    const familyOrder = [
-      Chipsquirt.violet,
-      Chipsquirt.teal,
-      Chipsquirt.amber,
-      Chipsquirt.magenta,
-      Chipsquirt.slate,
-      Chipsquirt.forest,
-    ];
+function hsvToRgb(h, s, v) {
+    h = ((h % 360) + 360) % 360;
+    const c = v * s;
+    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    const m = v - c;
+    let r, g, b;
+    if      (h &lt; 60)  { r = c; g = x; b = 0; }
+    else if (h &lt; 120) { r = x; g = c; b = 0; }
+    else if (h &lt; 180) { r = 0; g = c; b = x; }
+    else if (h &lt; 240) { r = 0; g = x; b = c; }
+    else if (h &lt; 300) { r = x; g = 0; b = c; }
+    else              { r = c; g = 0; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+}
 
-    function recolor() {
-      Chipsquirt.colorize(document.getElementById('title'), Chipsquirt.violet, currentMode);
-      document.querySelectorAll('.family h2').forEach((el, i) => {
-        Chipsquirt.colorize(el, familyOrder[i % familyOrder.length], currentMode);
-      });
+function hslToRgb01(h, s, l) {
+    s /= 100; l /= 100;
+    h = ((h % 360) + 360) % 360;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    const m = l - c / 2;
+    let r, g, b;
+    if      (h &lt; 60)  { r = c; g = x; b = 0; }
+    else if (h &lt; 120) { r = x; g = c; b = 0; }
+    else if (h &lt; 180) { r = 0; g = c; b = x; }
+    else if (h &lt; 240) { r = 0; g = x; b = c; }
+    else if (h &lt; 300) { r = x; g = 0; b = c; }
+    else              { r = c; g = 0; b = x; }
+    return [r + m, g + m, b + m];
+}
+
+function clamp(lo, hi, x) { return Math.max(lo, Math.min(hi, x)); }
+
+// ── Color families ────────────────────────────────────────────────────────────
+
+export const teal    = { hc: 172, hd: 12, sat: 70, lc: 28, lr: 8 }; // oceanic, cool
+export const magenta = { hc: 312, hd: 10, sat: 65, lc: 26, lr: 8 }; // warm, pressured
+export const amber   = { hc:  36, hd:  8, sat: 75, lc: 28, lr: 8 }; // candlelit, ancient
+export const violet  = { hc: 268, hd: 14, sat: 60, lc: 26, lr: 8 }; // nocturnal, mathematical
+export const slate   = { hc: 215, hd:  8, sat: 40, lc: 28, lr: 8 }; // formal, lapidary
+export const forest  = { hc: 140, hd: 10, sat: 60, lc: 25, lr: 8 }; // earthy, patient
+
+export const FAMILIES = { teal, magenta, amber, violet, slate, forest };
+
+// ── Per-letter color ──────────────────────────────────────────────────────────
+
+function letterColor(i, fam, mode, phase, walkState) {
+    const { hc, hd, sat, lc, lr } = fam;
+
+    switch (mode) {
+        case &#x27;sine&#x27;: {
+            const h = hc + hd * Math.sin(i * FREQ * 0.71 + phase);
+            const l = clamp(10, 45, lc + lr * Math.sin(i * FREQ + phase + 1.0));
+            return `hsl(${h.toFixed(1)},${sat}%,${l.toFixed(1)}%)`;
+        }
+
+        case &#x27;random&#x27;: {
+            const h = hc + (Math.random() * 2 - 1) * hd;
+            const l = clamp(10, 45, lc + (Math.random() * 2 - 1) * lr);
+            return `hsl(${h.toFixed(1)},${sat}%,${l.toFixed(1)}%)`;
+        }
+
+        case &#x27;walk&#x27;: {
+            walkState.h += (Math.random() * 2 - 1) * hd * 0.25;
+            walkState.l += (Math.random() * 2 - 1) * lr * 0.25;
+            walkState.h  = clamp(hc - hd, hc + hd, walkState.h);
+            walkState.l  = clamp(lc - lr, lc + lr, walkState.l);
+            const l = clamp(10, 45, walkState.l);
+            return `hsl(${walkState.h.toFixed(1)},${sat}%,${l.toFixed(1)}%)`;
+        }
+
+        case &#x27;unit-squared&#x27;: {
+            const anchor = hslToRgb01(hc, sat, Math.max(lc - lr, 6));
+            const bh = hc + (Math.random() * 2 - 1) * hd;
+            const bs = Math.min(sat + Math.random() * 15, 100);
+            const bl = Math.min(lc + Math.random() * (lr * 3 + 8) + 8, 60);
+            const bright = hslToRgb01(bh, bs, bl);
+            const t = Math.random() ** 2;
+            const r = Math.round((anchor[0] + t * (bright[0] - anchor[0])) * 255);
+            const g = Math.round((anchor[1] + t * (bright[1] - anchor[1])) * 255);
+            const b = Math.round((anchor[2] + t * (bright[2] - anchor[2])) * 255);
+            return `rgb(${r},${g},${b})`;
+        }
+
+        case &#x27;fourth-power-interval&#x27;: {
+            const anchor = hslToRgb01(hc, sat, Math.max(lc - lr, 6));
+            const bh = hc + (Math.random() * 2 - 1) * hd;
+            const bs = Math.min(sat + Math.random() * 15, 100);
+            const bl = Math.min(lc + Math.random() * (lr * 3 + 8) + 8, 60);
+            const bright = hslToRgb01(bh, bs, bl);
+            const t = Math.random() ** 4;
+            const r = Math.round((anchor[0] + t * (bright[0] - anchor[0])) * 255);
+            const g = Math.round((anchor[1] + t * (bright[1] - anchor[1])) * 255);
+            const b = Math.round((anchor[2] + t * (bright[2] - anchor[2])) * 255);
+            return `rgb(${r},${g},${b})`;
+        }
+
+        case &#x27;orbit&#x27;:
+        default: {
+            const h = hc + hd * Math.sin(i * FREQ + phase);
+            const s = clamp(0, 1, sat / 100 + 0.18 * Math.sin(i * FREQ * PHI  + phase + 1.1));
+            const v = clamp(0.08, 0.60,  0.30 + 0.18 * Math.sin(i * FREQ * PHI2 + phase + 2.3));
+            const [r, g, b] = hsvToRgb(h, s, v);
+            return `rgb(${r},${g},${b})`;
+        }
     }
+}
 
-    function setMode(mode) {
-      currentMode = mode;
-      document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-      document.getElementById('btn-' + mode).classList.add('active');
-      recolor();
-    }
+// ── String colorizer (server-side / templating) ───────────────────────────────
 
-    document.getElementById('title').addEventListener('click', recolor);
-    document.querySelectorAll('.family h2').forEach(el => {
-      el.addEventListener('click', recolor);
+/**
+ * Colorize a plain text string, returning an HTML string of &lt;span&gt; elements.
+ * Whitespace is preserved as-is.
+ */
+export function colorizeText(text, fam, mode = &#x27;orbit&#x27;, seed = null) {
+    const phase = seed !== null ? (seed * 1.618033) % (Math.PI * 2) : Math.random() * Math.PI * 2;
+    const walkState = { h: fam.hc, l: fam.lc };
+    let letterIdx = 0;
+    return [...text].map(ch =&gt; {
+        if (/\s/.test(ch)) return ch;
+        const color = letterColor(letterIdx++, fam, mode, phase, walkState);
+        const esc = ch.replace(/&amp;/g, &#x27;&amp;amp;&#x27;).replace(/&lt;/g, &#x27;&amp;lt;&#x27;).replace(/&gt;/g, &#x27;&amp;gt;&#x27;);
+        return `&lt;span style=&quot;color:${color}&quot;&gt;${esc}&lt;/span&gt;`;
+    }).join(&#x27;&#x27;);
+}
+
+// ── DOM colorizer (browser) ───────────────────────────────────────────────────
+
+/**
+ * Colorize all text in a DOM element in-place.
+ * Walks text nodes; leaves existing child elements untouched.
+ */
+export function colorize(el, fam, mode = &#x27;orbit&#x27;) {
+    const phase = Math.random() * Math.PI * 2;
+    const walkState = { h: fam.hc, l: fam.lc };
+    let letterIdx = 0;
+
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) textNodes.push(node);
+
+    textNodes.forEach(textNode =&gt; {
+        const frag = document.createDocumentFragment();
+        for (const ch of textNode.nodeValue) {
+            if (/\s/.test(ch)) {
+                frag.appendChild(document.createTextNode(ch));
+            } else {
+                const span = document.createElement(&#x27;span&#x27;);
+                span.style.color = letterColor(letterIdx++, fam, mode, phase, walkState);
+                span.textContent = ch;
+                frag.appendChild(span);
+            }
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
     });
+}
 
-    recolor();
-  </script>
+/**
+ * Apply one color family to all matching header elements on the page.
+ */
+export function applyToHeaders(fam, mode = &#x27;orbit&#x27;, levels = [&#x27;h2&#x27;]) {
+    levels.forEach(tag =&gt; {
+        document.querySelectorAll(tag).forEach(el =&gt; colorize(el, fam, mode));
+    });
+}
+
+/**
+ * Apply a different color family to each header, cycling through all families.
+ */
+export function applyCycle(mode = &#x27;orbit&#x27;, levels = [&#x27;h2&#x27;]) {
+    const families = Object.values(FAMILIES);
+    let idx = 0;
+    levels.forEach(tag =&gt; {
+        document.querySelectorAll(tag).forEach(el =&gt; {
+            colorize(el, families[idx++ % families.length], mode);
+        });
+    });
+}
+
+// ── Global export (plain &lt;script&gt; tag usage) ──────────────────────────────────
+
+if (typeof window !== &#x27;undefined&#x27;) {
+    window.Chipsquirt = {
+        teal, magenta, amber, violet, slate, forest, FAMILIES,
+        colorize, colorizeText, applyToHeaders, applyCycle,
+    };
+}
+</code></pre></div>
+  <div id="pane-python" class="code-pane"><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;
+Chipsquirt — per-letter color tinting for HTML headers.
+Named for Chip Kidd, who understood that design is not decoration.
+
+Each letter gets its own shade — all within the same dark hue family,
+shifting by a mathematical rule. The effect is barely perceptible at a
+glance. Quietly alive on inspection.
+
+Usage:
+    from chipsquirt import teal, apply_to_headers
+    html = apply_to_headers(html, teal, levels=[&#x27;h1&#x27;, &#x27;h2&#x27;])
+
+Run directly to generate a demo of every family and mode:
+    python3 chipsquirt.py &gt; demo.html &amp;&amp; open demo.html
+&quot;&quot;&quot;
+
+import colorsys
+import math
+import random
+import re
+
+
+# ── Color math ────────────────────────────────────────────────────────────────
+
+def _hsl_to_rgb01(h_deg, s_pct, l_pct):
+    &quot;&quot;&quot;HSL (degrees, percent, percent) → RGB as floats in [0, 1].&quot;&quot;&quot;
+    r, g, b = colorsys.hls_to_rgb(h_deg / 360.0, l_pct / 100.0, s_pct / 100.0)
+    return r, g, b
+
+
+# ── Core colorizer ────────────────────────────────────────────────────────────
+
+def colorize_letters(text, hue_center=170, hue_drift=10, sat=58,
+                     light_center=8, light_range=3,
+                     mode=&#x27;sine&#x27;, freq=0.45, seed=None):
+    &quot;&quot;&quot;
+    Return HTML where each non-whitespace character is wrapped in a
+    &lt;span style=&quot;color: …&quot;&gt; with a slightly varying shade.
+
+    Parameters
+    ----------
+    hue_center   : center of the hue zone (0–360)
+    hue_drift    : maximum hue deviation from center
+    sat          : saturation %
+    light_center : center lightness %
+    light_range  : how much lightness oscillates
+    mode         : &#x27;sine&#x27; | &#x27;random&#x27; | &#x27;walk&#x27; | &#x27;unit-squared&#x27; |
+                   &#x27;fourth-power-interval&#x27; | &#x27;orbit&#x27;
+    freq         : oscillation frequency for sine and orbit modes
+    seed         : fix the random seed for reproducible output
+    &quot;&quot;&quot;
+    if seed is not None:
+        random.seed(seed)
+
+    phase  = random.uniform(0, math.tau)
+    walk_h = float(hue_center)
+    walk_l = float(light_center)
+
+    PHI  = 1.6180339887
+    PHI2 = 2.6180339887
+
+    result = []
+    i = 0
+
+    for ch in text:
+        if ch in &#x27; \t\n\r&#x27;:
+            result.append(ch)
+            continue
+
+        if mode == &#x27;sine&#x27;:
+            h = hue_center + hue_drift * math.sin(i * freq * 0.71 + phase)
+            l = light_center + light_range * math.sin(i * freq + phase + 1.0)
+            l = max(10.0, min(45.0, l))
+            color = f&quot;hsl({h:.1f},{sat}%,{l:.1f}%)&quot;
+
+        elif mode == &#x27;random&#x27;:
+            h = hue_center + random.uniform(-hue_drift, hue_drift)
+            l = light_center + random.uniform(-light_range, light_range)
+            l = max(10.0, min(45.0, l))
+            color = f&quot;hsl({h:.1f},{sat}%,{l:.1f}%)&quot;
+
+        elif mode == &#x27;walk&#x27;:
+            walk_h += random.uniform(-hue_drift * 0.25, hue_drift * 0.25)
+            walk_l += random.uniform(-light_range * 0.25, light_range * 0.25)
+            walk_h  = max(hue_center - hue_drift,  min(hue_center + hue_drift,  walk_h))
+            walk_l  = max(light_center - light_range, min(light_center + light_range, walk_l))
+            l = max(10.0, min(45.0, walk_l))
+            color = f&quot;hsl({walk_h:.1f},{sat}%,{l:.1f}%)&quot;
+
+        elif mode == &#x27;unit-squared&#x27;:
+            anchor = _hsl_to_rgb01(hue_center, sat, max(light_center - light_range, 6.0))
+            bh = hue_center + random.uniform(-hue_drift, hue_drift)
+            bs = min(sat + random.uniform(0, 15), 100.0)
+            bl = min(light_center + random.uniform(8, light_range * 3 + 8), 60.0)
+            bright = _hsl_to_rgb01(bh, bs, bl)
+            t  = random.random() ** 2
+            r  = anchor[0] + t * (bright[0] - anchor[0])
+            g  = anchor[1] + t * (bright[1] - anchor[1])
+            b  = anchor[2] + t * (bright[2] - anchor[2])
+            color = f&quot;rgb({int(r*255)},{int(g*255)},{int(b*255)})&quot;
+
+        elif mode == &#x27;fourth-power-interval&#x27;:
+            anchor = _hsl_to_rgb01(hue_center, sat, max(light_center - light_range, 6.0))
+            bh = hue_center + random.uniform(-hue_drift, hue_drift)
+            bs = min(sat + random.uniform(0, 15), 100.0)
+            bl = min(light_center + random.uniform(8, light_range * 3 + 8), 60.0)
+            bright = _hsl_to_rgb01(bh, bs, bl)
+            t  = random.random() ** 4
+            r  = anchor[0] + t * (bright[0] - anchor[0])
+            g  = anchor[1] + t * (bright[1] - anchor[1])
+            b  = anchor[2] + t * (bright[2] - anchor[2])
+            color = f&quot;rgb({int(r*255)},{int(g*255)},{int(b*255)})&quot;
+
+        elif mode == &#x27;orbit&#x27;:
+            h = hue_center + hue_drift * math.sin(i * freq + phase)
+            s = max(0.0, min(1.0,  sat / 100 + 0.18 * math.sin(i * freq * PHI  + phase + 1.1)))
+            v = max(0.08, min(0.60, 0.30     + 0.18 * math.sin(i * freq * PHI2 + phase + 2.3)))
+            r, g, b = colorsys.hsv_to_rgb(h / 360.0, s, v)
+            color = f&quot;rgb({int(r*255)},{int(g*255)},{int(b*255)})&quot;
+
+        else:
+            color = f&quot;hsl({hue_center},{sat}%,{light_center}%)&quot;
+
+        escaped = ch.replace(&#x27;&amp;&#x27;, &#x27;&amp;amp;&#x27;).replace(&#x27;&lt;&#x27;, &#x27;&amp;lt;&#x27;).replace(&#x27;&gt;&#x27;, &#x27;&amp;gt;&#x27;)
+        result.append(f&#x27;&lt;span style=&quot;color:{color}&quot;&gt;{escaped}&lt;/span&gt;&#x27;)
+        i += 1
+
+    return &#x27;&#x27;.join(result)
+
+
+# ── Color families ────────────────────────────────────────────────────────────
+
+def teal(text, mode=&#x27;sine&#x27;, **kw):
+    &quot;&quot;&quot;Oceanic, cool.&quot;&quot;&quot;
+    return colorize_letters(text, hue_center=172, hue_drift=12, sat=70,
+                             light_center=28, light_range=8, mode=mode, **kw)
+
+def magenta(text, mode=&#x27;sine&#x27;, **kw):
+    &quot;&quot;&quot;Warm, pressured.&quot;&quot;&quot;
+    return colorize_letters(text, hue_center=312, hue_drift=10, sat=65,
+                             light_center=26, light_range=8, mode=mode, **kw)
+
+def amber(text, mode=&#x27;sine&#x27;, **kw):
+    &quot;&quot;&quot;Candlelit, ancient.&quot;&quot;&quot;
+    return colorize_letters(text, hue_center=36, hue_drift=8, sat=75,
+                             light_center=28, light_range=8, mode=mode, **kw)
+
+def violet(text, mode=&#x27;sine&#x27;, **kw):
+    &quot;&quot;&quot;Nocturnal, mathematical.&quot;&quot;&quot;
+    return colorize_letters(text, hue_center=268, hue_drift=14, sat=60,
+                             light_center=26, light_range=8, mode=mode, **kw)
+
+def slate(text, mode=&#x27;sine&#x27;, **kw):
+    &quot;&quot;&quot;Formal, lapidary.&quot;&quot;&quot;
+    return colorize_letters(text, hue_center=215, hue_drift=8, sat=40,
+                             light_center=28, light_range=8, mode=mode, **kw)
+
+def forest(text, mode=&#x27;sine&#x27;, **kw):
+    &quot;&quot;&quot;Earthy, patient.&quot;&quot;&quot;
+    return colorize_letters(text, hue_center=140, hue_drift=10, sat=60,
+                             light_center=25, light_range=8, mode=mode, **kw)
+
+FAMILIES = {
+    &#x27;teal&#x27;:    teal,
+    &#x27;magenta&#x27;: magenta,
+    &#x27;amber&#x27;:   amber,
+    &#x27;violet&#x27;:  violet,
+    &#x27;slate&#x27;:   slate,
+    &#x27;forest&#x27;:  forest,
+}
+
+
+# ── HTML application ──────────────────────────────────────────────────────────
+
+def apply_to_headers(html, colorizer, levels=None, mode=&#x27;sine&#x27;):
+    &quot;&quot;&quot;Apply one color family to all instances of the given header tags.&quot;&quot;&quot;
+    if levels is None:
+        levels = [&#x27;h2&#x27;]
+    for tag in levels:
+        def replace(m, tag=tag):
+            inner = m.group(2)
+            if &#x27;&lt;&#x27; in inner:
+                return m.group(0)
+            return f&#x27;&lt;{tag}{m.group(1)}&gt;{colorizer(inner, mode=mode)}&lt;/{tag}&gt;&#x27;
+        html = re.sub(rf&#x27;&lt;{tag}([^&gt;]*)&gt;(.*?)&lt;/{tag}&gt;&#x27;, replace, html, flags=re.DOTALL)
+    return html
+
+
+def apply_cycle(html, levels=None, mode=&#x27;sine&#x27;):
+    &quot;&quot;&quot;Apply a different color family to each header in sequence, cycling.&quot;&quot;&quot;
+    if levels is None:
+        levels = [&#x27;h2&#x27;]
+    family_list = list(FAMILIES.values())
+    counter = [0]
+    tags_pat = &#x27;|&#x27;.join(re.escape(t) for t in levels)
+    def replace(m):
+        inner = m.group(3)
+        if &#x27;&lt;&#x27; in inner:
+            return m.group(0)
+        fn = family_list[counter[0] % len(family_list)]
+        counter[0] += 1
+        return f&#x27;&lt;{m.group(1)}{m.group(2)}&gt;{fn(inner, mode=mode)}&lt;/{m.group(1)}&gt;&#x27;
+    return re.sub(rf&#x27;&lt;({tags_pat})([^&gt;]*)&gt;(.*?)&lt;/\1&gt;&#x27;, replace, html, flags=re.DOTALL)
+
+
+# ── Demo ──────────────────────────────────────────────────────────────────────
+
+DEMO_SENTENCES = [
+    &quot;The browser as operating system.&quot;,
+    &quot;Eleven million lines you should know.&quot;,
+    &quot;Coding is writing, electrified.&quot;,
+    &quot;The file. The process. The pipe.&quot;,
+    &quot;Grothendieck rewrote algebraic geometry from scratch.&quot;,
+    &quot;Named for Chip Kidd.&quot;,
+]
+
+if __name__ == &#x27;__main__&#x27;:
+    print(&quot;&quot;&quot;&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;Chipsquirt — Demo&lt;/title&gt;
+&lt;style&gt;
+  body  { background: #fdfaf5; font-family: Georgia, serif; padding: 3rem 4rem; max-width: 800px; }
+  h1   { font-size: 1.1rem; font-weight: normal; color: #bbb; margin-bottom: 3rem; letter-spacing: .08em; text-transform: uppercase; }
+  .family { margin-bottom: 3rem; }
+  .label  { font-size: 0.72rem; color: #ccc; font-family: monospace; margin-bottom: 0.2rem; }
+  h2   { font-size: 1.5rem; font-weight: normal; margin: 0 0 0.1rem; }
+  hr   { border: none; border-top: 1px solid #e8e0d4; margin: 2rem 0; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Chipsquirt&lt;/h1&gt;
+&quot;&quot;&quot;)
+    sentences = DEMO_SENTENCES.copy()
+    for name, fn in FAMILIES.items():
+        print(&#x27;&lt;div class=&quot;family&quot;&gt;&#x27;)
+        for mode in (&#x27;sine&#x27;, &#x27;walk&#x27;, &#x27;random&#x27;, &#x27;unit-squared&#x27;, &#x27;fourth-power-interval&#x27;, &#x27;orbit&#x27;):
+            text    = sentences[0]
+            sentences = sentences[1:] + [sentences[0]]
+            colored = fn(text, mode=mode)
+            print(f&#x27;&lt;p class=&quot;label&quot;&gt;{name} / {mode}&lt;/p&gt;&#x27;)
+            print(f&#x27;&lt;h2&gt;{colored}&lt;/h2&gt;&#x27;)
+        print(&#x27;&lt;/div&gt;&lt;hr&gt;&#x27;)
+    print(&#x27;&lt;/body&gt;&lt;/html&gt;&#x27;)
+</code></pre></div>
+  <div id="pane-haskell" class="code-pane"><pre><code>-- Chipsquirt — per-letter color tinting for HTML headers.
+-- Named for Chip Kidd, who understood that design is not decoration.
+--
+-- Each letter gets its own shade — all within the same dark hue family,
+-- shifting by a mathematical rule. Barely perceptible at a glance.
+-- Quietly alive on inspection.
+--
+-- This module implements the two pure modes: Sine and Orbit.
+-- Their color at position i depends only on i — no random state required.
+
+module Chipsquirt
+  ( Family (..)
+  , Mode   (..)
+  , teal, magenta, amber, violet, slate, forest
+  , colorize
+  , applyToHeaders
+  ) where
+
+import Data.Char   (isSpace)
+import Data.List   (intercalate)
+import Text.Printf (printf)
+
+
+-- ── Constants ─────────────────────────────────────────────────────────────────
+
+phi, phi2, freq :: Double
+phi  = 1.6180339887   -- golden ratio
+phi2 = 2.6180339887   -- φ + 1
+freq = 0.45
+
+
+-- ── Types ─────────────────────────────────────────────────────────────────────
+
+data Family = Family
+  { hueCentre   :: !Double   -- center hue, degrees
+  , hueDrift    :: !Double   -- max hue deviation
+  , saturation  :: !Double   -- saturation, percent
+  , lightCentre :: !Double   -- center lightness, percent
+  , lightRange  :: !Double   -- lightness oscillation range
+  } deriving (Show)
+
+data Mode = Sine | Orbit
+  deriving (Show, Eq)
+
+
+-- ── Color families ────────────────────────────────────────────────────────────
+
+teal, magenta, amber, violet, slate, forest :: Family
+teal    = Family 172 12 70 28 8   -- oceanic, cool
+magenta = Family 312 10 65 26 8   -- warm, pressured
+amber   = Family  36  8 75 28 8   -- candlelit, ancient
+violet  = Family 268 14 60 26 8   -- nocturnal, mathematical
+slate   = Family 215  8 40 28 8   -- formal, lapidary
+forest  = Family 140 10 60 25 8   -- earthy, patient
+
+
+-- ── Color math ────────────────────────────────────────────────────────────────
+
+clamp :: Double -&gt; Double -&gt; Double -&gt; Double
+clamp lo hi = max lo . min hi
+
+-- HSL (degrees, percent, percent) → (R, G, B) each in [0, 255]
+hslToRgb :: Double -&gt; Double -&gt; Double -&gt; (Int, Int, Int)
+hslToRgb h s l = (chan r, chan g, chan b)
+  where
+    s&#x27; = s / 100
+    l&#x27; = l / 100
+    c  = (1 - abs (2 * l&#x27; - 1)) * s&#x27;
+    h&#x27; = (fmod h 360) / 60
+    x  = c * (1 - abs (fmod h&#x27; 2 - 1))
+    m  = l&#x27; - c / 2
+    (r, g, b) = sector (floor h&#x27; :: Int)
+    sector 0 = (c, x, 0)
+    sector 1 = (x, c, 0)
+    sector 2 = (0, c, x)
+    sector 3 = (0, x, c)
+    sector 4 = (x, 0, c)
+    sector _ = (c, 0, x)
+    chan v    = round ((v + m) * 255)
+    fmod a n  = a - fromIntegral (floor (a / n) :: Int) * n
+
+-- HSV (degrees, [0,1], [0,1]) → (R, G, B) each in [0, 255]
+hsvToRgb :: Double -&gt; Double -&gt; Double -&gt; (Int, Int, Int)
+hsvToRgb h s v = (chan r, chan g, chan b)
+  where
+    h&#x27; = (fmod h 360) / 60
+    c  = v * s
+    x  = c * (1 - abs (fmod h&#x27; 2 - 1))
+    m  = v - c
+    (r, g, b) = sector (floor h&#x27; :: Int)
+    sector 0 = (c, x, 0)
+    sector 1 = (x, c, 0)
+    sector 2 = (0, c, x)
+    sector 3 = (0, x, c)
+    sector 4 = (x, 0, c)
+    sector _ = (c, 0, x)
+    chan v&#x27;   = round ((v&#x27; + m) * 255)
+    fmod a n  = a - fromIntegral (floor (a / n) :: Int) * n
+
+
+-- ── Per-letter color ──────────────────────────────────────────────────────────
+
+-- Given a letter index i and a phase, compute the CSS color string.
+letterColor :: Family -&gt; Mode -&gt; Double -&gt; Int -&gt; String
+letterColor f Sine phase i =
+    let h = hueCentre f + hueDrift f   * sin (fromIntegral i * freq * 0.71 + phase)
+        l = clamp 10 45 $
+            lightCentre f + lightRange f * sin (fromIntegral i * freq + phase + 1.0)
+        (r, g, b) = hslToRgb h (saturation f) l
+    in printf &quot;rgb(%d,%d,%d)&quot; r g b
+
+letterColor f Orbit phase i =
+    let h = hueCentre f + hueDrift f * sin (fromIntegral i * freq + phase)
+        s = clamp 0 1    $ saturation f / 100 + 0.18 * sin (fromIntegral i * freq * phi  + phase + 1.1)
+        v = clamp 0.08 0.6 $               0.30 + 0.18 * sin (fromIntegral i * freq * phi2 + phase + 2.3)
+        (r, g, b) = hsvToRgb h s v
+    in printf &quot;rgb(%d,%d,%d)&quot; r g b
+
+
+-- ── Colorizer ─────────────────────────────────────────────────────────────────
+
+escHtml :: Char -&gt; String
+escHtml &#x27;&amp;&#x27; = &quot;&amp;amp;&quot;
+escHtml &#x27;&lt;&#x27; = &quot;&amp;lt;&quot;
+escHtml &#x27;&gt;&#x27; = &quot;&amp;gt;&quot;
+escHtml c   = [c]
+
+-- Colorize a plain text string, returning an HTML string of &lt;span&gt; elements.
+-- phase is typically in [0, 2π]; vary it between calls for visual diversity.
+colorize :: Family -&gt; Mode -&gt; Double -&gt; String -&gt; String
+colorize fam mode phase = go 0
+  where
+    go _ []     = []
+    go i (c:cs)
+      | isSpace c = c : go i cs
+      | otherwise =
+          let color   = letterColor fam mode phase i
+              escaped = concatMap escHtml [c]
+          in concat [&quot;&lt;span style=\&quot;color:&quot;, color, &quot;\&quot;&gt;&quot;, escaped, &quot;&lt;/span&gt;&quot;]
+             ++ go (i + 1) cs
+
+
+-- ── HTML application ──────────────────────────────────────────────────────────
+
+-- Apply colorize to the content of every occurrence of `tag` in an HTML string.
+-- Simple and correct for well-formed, non-nested, non-attributed headers.
+applyToHeaders :: Family -&gt; Mode -&gt; Double -&gt; String -&gt; [String] -&gt; String
+applyToHeaders fam mode phase html tags = foldr applyTag html tags
+  where
+    applyTag tag src =
+        let open  = &quot;&lt;&quot; ++ tag ++ &quot;&gt;&quot;
+            close = &quot;&lt;/&quot; ++ tag ++ &quot;&gt;&quot;
+        in replaceBetween open close src
+    replaceBetween open close src =
+        case breakOn open src of
+            Nothing       -&gt; src
+            Just (pre, rest) -&gt;
+                case breakOn close rest of
+                    Nothing         -&gt; src
+                    Just (inner, post) -&gt;
+                        pre ++ open ++ colorize fam mode phase inner
+                            ++ close ++ replaceBetween open close post
+    breakOn needle haystack = go haystack
+      where
+        n = length needle
+        go [] = Nothing
+        go s@(_:t)
+          | take n s == needle = Just ([], drop n s)
+          | otherwise =
+              case go t of
+                Nothing        -&gt; Nothing
+                Just (pre, suf) -&gt; Just (head s : pre, suf)
+</code></pre></div>
+  <div id="pane-c" class="code-pane"><pre><code>/*
+ * chipsquirt.h — per-letter color tinting for HTML headers.
+ * Named for Chip Kidd, who understood that design is not decoration.
+ *
+ * Each letter gets its own shade — all within the same dark hue family,
+ * shifting by a mathematical rule. Barely perceptible at a glance.
+ * Quietly alive on inspection.
+ *
+ * Implements two modes: CS_SINE and CS_ORBIT.
+ * No dependencies beyond math.h.
+ * Compile with: gcc -lm chipsquirt.c demo.c -o demo
+ */
+
+#ifndef CHIPSQUIRT_H
+#define CHIPSQUIRT_H
+
+#include &lt;stdio.h&gt;
+
+/* ── Types ─────────────────────────────────────────────────────────────────── */
+
+typedef struct {
+    double hc;   /* hue center, degrees      */
+    double hd;   /* hue drift, degrees       */
+    double sat;  /* saturation, percent      */
+    double lc;   /* lightness center, percent */
+    double lr;   /* lightness range, percent  */
+} CS_Family;
+
+typedef enum { CS_SINE, CS_ORBIT } CS_Mode;
+
+/* ── Color families ─────────────────────────────────────────────────────────── */
+
+extern const CS_Family CS_TEAL;      /* oceanic, cool         */
+extern const CS_Family CS_MAGENTA;   /* warm, pressured       */
+extern const CS_Family CS_AMBER;     /* candlelit, ancient    */
+extern const CS_Family CS_VIOLET;    /* nocturnal, mathematical */
+extern const CS_Family CS_SLATE;     /* formal, lapidary      */
+extern const CS_Family CS_FOREST;    /* earthy, patient       */
+
+/* ── API ─────────────────────────────────────────────────────────────────────
+ *
+ * cs_colorize — write colorized HTML spans for `text` to `out`.
+ *
+ *   out   : FILE* to write to (stdout, a file, etc.)
+ *   fam   : color family (CS_TEAL, CS_MAGENTA, …)
+ *   mode  : CS_SINE or CS_ORBIT
+ *   phase : oscillation phase in radians — vary between calls for diversity
+ *   text  : NUL-terminated UTF-8 string (ASCII characters only colored)
+ *
+ * Whitespace is passed through unchanged.
+ * Each non-whitespace character is wrapped in &lt;span style=&quot;color:rgb(…)&quot;&gt;.
+ */
+void cs_colorize(FILE *out, CS_Family fam, CS_Mode mode, double phase,
+                 const char *text);
+
+#endif /* CHIPSQUIRT_H */
+
+
+#include &quot;chipsquirt.h&quot;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+
+#define PHI  1.6180339887
+#define PHI2 2.6180339887
+#define FREQ 0.45
+
+/* ── Color families ─────────────────────────────────────────────────────────── */
+
+const CS_Family CS_TEAL    = { 172, 12, 70, 28, 8 };
+const CS_Family CS_MAGENTA = { 312, 10, 65, 26, 8 };
+const CS_Family CS_AMBER   = {  36,  8, 75, 28, 8 };
+const CS_Family CS_VIOLET  = { 268, 14, 60, 26, 8 };
+const CS_Family CS_SLATE   = { 215,  8, 40, 28, 8 };
+const CS_Family CS_FOREST  = { 140, 10, 60, 25, 8 };
+
+/* ── Color math ──────────────────────────────────────────────────────────────── */
+
+static double clamp(double lo, double hi, double x) {
+    return x &lt; lo ? lo : x &gt; hi ? hi : x;
+}
+
+static double fmod360(double x) {
+    x = fmod(x, 360.0);
+    return x &lt; 0 ? x + 360.0 : x;
+}
+
+typedef struct { int r, g, b; } RGB;
+
+static RGB hsl_to_rgb(double h, double s_pct, double l_pct) {
+    double s = s_pct / 100.0, l = l_pct / 100.0;
+    double c = (1.0 - fabs(2.0 * l - 1.0)) * s;
+    double h6 = fmod360(h) / 60.0;
+    double x = c * (1.0 - fabs(fmod(h6, 2.0) - 1.0));
+    double m = l - c / 2.0;
+    double r, g, b;
+    int sector = (int)h6;
+    switch (sector) {
+        case 0: r=c; g=x; b=0; break;
+        case 1: r=x; g=c; b=0; break;
+        case 2: r=0; g=c; b=x; break;
+        case 3: r=0; g=x; b=c; break;
+        case 4: r=x; g=0; b=c; break;
+        default:r=c; g=0; b=x; break;
+    }
+    RGB out = { (int)((r+m)*255), (int)((g+m)*255), (int)((b+m)*255) };
+    return out;
+}
+
+static RGB hsv_to_rgb(double h, double s, double v) {
+    double c = v * s;
+    double h6 = fmod360(h) / 60.0;
+    double x = c * (1.0 - fabs(fmod(h6, 2.0) - 1.0));
+    double m = v - c;
+    double r, g, b;
+    int sector = (int)h6;
+    switch (sector) {
+        case 0: r=c; g=x; b=0; break;
+        case 1: r=x; g=c; b=0; break;
+        case 2: r=0; g=c; b=x; break;
+        case 3: r=0; g=x; b=c; break;
+        case 4: r=x; g=0; b=c; break;
+        default:r=c; g=0; b=x; break;
+    }
+    RGB out = { (int)((r+m)*255), (int)((g+m)*255), (int)((b+m)*255) };
+    return out;
+}
+
+/* ── Per-letter color ─────────────────────────────────────────────────────────── */
+
+static RGB sine_color(CS_Family f, double phase, int i) {
+    double h = f.hc + f.hd * sin(i * FREQ * 0.71 + phase);
+    double l = clamp(10, 45, f.lc + f.lr * sin(i * FREQ + phase + 1.0));
+    return hsl_to_rgb(h, f.sat, l);
+}
+
+static RGB orbit_color(CS_Family f, double phase, int i) {
+    double h = f.hc + f.hd * sin(i * FREQ + phase);
+    double s = clamp(0, 1,    f.sat / 100.0 + 0.18 * sin(i * FREQ * PHI  + phase + 1.1));
+    double v = clamp(0.08, 0.60,        0.30 + 0.18 * sin(i * FREQ * PHI2 + phase + 2.3));
+    return hsv_to_rgb(h, s, v);
+}
+
+/* ── HTML output ─────────────────────────────────────────────────────────────── */
+
+static void write_escaped(FILE *out, char c) {
+    switch (c) {
+        case &#x27;&amp;&#x27;: fputs(&quot;&amp;amp;&quot;, out); break;
+        case &#x27;&lt;&#x27;: fputs(&quot;&amp;lt;&quot;,  out); break;
+        case &#x27;&gt;&#x27;: fputs(&quot;&amp;gt;&quot;,  out); break;
+        default:  fputc(c, out);       break;
+    }
+}
+
+void cs_colorize(FILE *out, CS_Family fam, CS_Mode mode, double phase,
+                 const char *text) {
+    int i = 0;
+    for (const char *p = text; *p; ++p) {
+        char c = *p;
+        if (c == &#x27; &#x27; || c == &#x27;\t&#x27; || c == &#x27;\n&#x27; || c == &#x27;\r&#x27;) {
+            fputc(c, out);
+            continue;
+        }
+        RGB rgb = (mode == CS_ORBIT)
+            ? orbit_color(fam, phase, i)
+            : sine_color (fam, phase, i);
+        fprintf(out, &quot;&lt;span style=\&quot;color:rgb(%d,%d,%d)\&quot;&gt;&quot;, rgb.r, rgb.g, rgb.b);
+        write_escaped(out, c);
+        fputs(&quot;&lt;/span&gt;&quot;, out);
+        ++i;
+    }
+}
+</code></pre></div>
+</div>
+
+<footer>
+  <a href="https://github.com/momahajogami/chipsquirt">github.com/momahajogami/chipsquirt</a>
+  &nbsp;·&nbsp;
+  named for chip kidd
+  &nbsp;·&nbsp;
+  <a href="https://github.com/momahajogami">momahajogami</a>
+</footer>
+
+<script>
+// ── Chipsquirt inlined ────────────────────────────────────────────────────────
+/**
+ * Chipsquirt — per-letter color tinting for HTML headers.
+ * Named for Chip Kidd, who understood that design is not decoration.
+ *
+ * Usage (ES module):
+ *   import { colorize, teal } from './chipsquirt.js';
+ *   document.querySelectorAll('h1').forEach(el => colorize(el, teal, 'orbit'));
+ *
+ * Usage (plain script, global Chipsquirt object):
+ *   <script src="chipsquirt.js"><\/script>
+ *   <script>Chipsquirt.colorize(el, Chipsquirt.teal, 'orbit');<\/script>
+ */
+
+const PHI  = 1.6180339887;
+const PHI2 = 2.6180339887;
+const FREQ = 0.45;
+
+// ── Color math ────────────────────────────────────────────────────────────────
+
+function hsvToRgb(h, s, v) {
+    h = ((h % 360) + 360) % 360;
+    const c = v * s;
+    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    const m = v - c;
+    let r, g, b;
+    if      (h < 60)  { r = c; g = x; b = 0; }
+    else if (h < 120) { r = x; g = c; b = 0; }
+    else if (h < 180) { r = 0; g = c; b = x; }
+    else if (h < 240) { r = 0; g = x; b = c; }
+    else if (h < 300) { r = x; g = 0; b = c; }
+    else              { r = c; g = 0; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+}
+
+function hslToRgb01(h, s, l) {
+    s /= 100; l /= 100;
+    h = ((h % 360) + 360) % 360;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    const m = l - c / 2;
+    let r, g, b;
+    if      (h < 60)  { r = c; g = x; b = 0; }
+    else if (h < 120) { r = x; g = c; b = 0; }
+    else if (h < 180) { r = 0; g = c; b = x; }
+    else if (h < 240) { r = 0; g = x; b = c; }
+    else if (h < 300) { r = x; g = 0; b = c; }
+    else              { r = c; g = 0; b = x; }
+    return [r + m, g + m, b + m];
+}
+
+function clamp(lo, hi, x) { return Math.max(lo, Math.min(hi, x)); }
+
+// ── Color families ────────────────────────────────────────────────────────────
+
+export const teal    = { hc: 172, hd: 12, sat: 70, lc: 28, lr: 8 }; // oceanic, cool
+export const magenta = { hc: 312, hd: 10, sat: 65, lc: 26, lr: 8 }; // warm, pressured
+export const amber   = { hc:  36, hd:  8, sat: 75, lc: 28, lr: 8 }; // candlelit, ancient
+export const violet  = { hc: 268, hd: 14, sat: 60, lc: 26, lr: 8 }; // nocturnal, mathematical
+export const slate   = { hc: 215, hd:  8, sat: 40, lc: 28, lr: 8 }; // formal, lapidary
+export const forest  = { hc: 140, hd: 10, sat: 60, lc: 25, lr: 8 }; // earthy, patient
+
+export const FAMILIES = { teal, magenta, amber, violet, slate, forest };
+
+// ── Per-letter color ──────────────────────────────────────────────────────────
+
+function letterColor(i, fam, mode, phase, walkState) {
+    const { hc, hd, sat, lc, lr } = fam;
+
+    switch (mode) {
+        case 'sine': {
+            const h = hc + hd * Math.sin(i * FREQ * 0.71 + phase);
+            const l = clamp(10, 45, lc + lr * Math.sin(i * FREQ + phase + 1.0));
+            return `hsl(${h.toFixed(1)},${sat}%,${l.toFixed(1)}%)`;
+        }
+
+        case 'random': {
+            const h = hc + (Math.random() * 2 - 1) * hd;
+            const l = clamp(10, 45, lc + (Math.random() * 2 - 1) * lr);
+            return `hsl(${h.toFixed(1)},${sat}%,${l.toFixed(1)}%)`;
+        }
+
+        case 'walk': {
+            walkState.h += (Math.random() * 2 - 1) * hd * 0.25;
+            walkState.l += (Math.random() * 2 - 1) * lr * 0.25;
+            walkState.h  = clamp(hc - hd, hc + hd, walkState.h);
+            walkState.l  = clamp(lc - lr, lc + lr, walkState.l);
+            const l = clamp(10, 45, walkState.l);
+            return `hsl(${walkState.h.toFixed(1)},${sat}%,${l.toFixed(1)}%)`;
+        }
+
+        case 'unit-squared': {
+            const anchor = hslToRgb01(hc, sat, Math.max(lc - lr, 6));
+            const bh = hc + (Math.random() * 2 - 1) * hd;
+            const bs = Math.min(sat + Math.random() * 15, 100);
+            const bl = Math.min(lc + Math.random() * (lr * 3 + 8) + 8, 60);
+            const bright = hslToRgb01(bh, bs, bl);
+            const t = Math.random() ** 2;
+            const r = Math.round((anchor[0] + t * (bright[0] - anchor[0])) * 255);
+            const g = Math.round((anchor[1] + t * (bright[1] - anchor[1])) * 255);
+            const b = Math.round((anchor[2] + t * (bright[2] - anchor[2])) * 255);
+            return `rgb(${r},${g},${b})`;
+        }
+
+        case 'fourth-power-interval': {
+            const anchor = hslToRgb01(hc, sat, Math.max(lc - lr, 6));
+            const bh = hc + (Math.random() * 2 - 1) * hd;
+            const bs = Math.min(sat + Math.random() * 15, 100);
+            const bl = Math.min(lc + Math.random() * (lr * 3 + 8) + 8, 60);
+            const bright = hslToRgb01(bh, bs, bl);
+            const t = Math.random() ** 4;
+            const r = Math.round((anchor[0] + t * (bright[0] - anchor[0])) * 255);
+            const g = Math.round((anchor[1] + t * (bright[1] - anchor[1])) * 255);
+            const b = Math.round((anchor[2] + t * (bright[2] - anchor[2])) * 255);
+            return `rgb(${r},${g},${b})`;
+        }
+
+        case 'orbit':
+        default: {
+            const h = hc + hd * Math.sin(i * FREQ + phase);
+            const s = clamp(0, 1, sat / 100 + 0.18 * Math.sin(i * FREQ * PHI  + phase + 1.1));
+            const v = clamp(0.08, 0.60,  0.30 + 0.18 * Math.sin(i * FREQ * PHI2 + phase + 2.3));
+            const [r, g, b] = hsvToRgb(h, s, v);
+            return `rgb(${r},${g},${b})`;
+        }
+    }
+}
+
+// ── String colorizer (server-side / templating) ───────────────────────────────
+
+/**
+ * Colorize a plain text string, returning an HTML string of <span> elements.
+ * Whitespace is preserved as-is.
+ */
+export function colorizeText(text, fam, mode = 'orbit', seed = null) {
+    const phase = seed !== null ? (seed * 1.618033) % (Math.PI * 2) : Math.random() * Math.PI * 2;
+    const walkState = { h: fam.hc, l: fam.lc };
+    let letterIdx = 0;
+    return [...text].map(ch => {
+        if (/\s/.test(ch)) return ch;
+        const color = letterColor(letterIdx++, fam, mode, phase, walkState);
+        const esc = ch.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `<span style="color:${color}">${esc}</span>`;
+    }).join('');
+}
+
+// ── DOM colorizer (browser) ───────────────────────────────────────────────────
+
+/**
+ * Colorize all text in a DOM element in-place.
+ * Walks text nodes; leaves existing child elements untouched.
+ */
+export function colorize(el, fam, mode = 'orbit') {
+    const phase = Math.random() * Math.PI * 2;
+    const walkState = { h: fam.hc, l: fam.lc };
+    let letterIdx = 0;
+
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) textNodes.push(node);
+
+    textNodes.forEach(textNode => {
+        const frag = document.createDocumentFragment();
+        for (const ch of textNode.nodeValue) {
+            if (/\s/.test(ch)) {
+                frag.appendChild(document.createTextNode(ch));
+            } else {
+                const span = document.createElement('span');
+                span.style.color = letterColor(letterIdx++, fam, mode, phase, walkState);
+                span.textContent = ch;
+                frag.appendChild(span);
+            }
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+    });
+}
+
+/**
+ * Apply one color family to all matching header elements on the page.
+ */
+export function applyToHeaders(fam, mode = 'orbit', levels = ['h2']) {
+    levels.forEach(tag => {
+        document.querySelectorAll(tag).forEach(el => colorize(el, fam, mode));
+    });
+}
+
+/**
+ * Apply a different color family to each header, cycling through all families.
+ */
+export function applyCycle(mode = 'orbit', levels = ['h2']) {
+    const families = Object.values(FAMILIES);
+    let idx = 0;
+    levels.forEach(tag => {
+        document.querySelectorAll(tag).forEach(el => {
+            colorize(el, families[idx++ % families.length], mode);
+        });
+    });
+}
+
+// ── Global export (plain <script> tag usage) ──────────────────────────────────
+
+if (typeof window !== 'undefined') {
+    window.Chipsquirt = {
+        teal, magenta, amber, violet, slate, forest, FAMILIES,
+        colorize, colorizeText, applyToHeaders, applyCycle,
+    };
+}
+
+// ── Demo controls ─────────────────────────────────────────────────────────────
+
+let currentMode = 'orbit';
+
+function recolor() {
+  Chipsquirt.colorize(document.getElementById('title'), Chipsquirt.violet, currentMode);
+  document.querySelectorAll('#showcase h2').forEach(el => {
+    const fam = Chipsquirt[el.dataset.family] || Chipsquirt.violet;
+    Chipsquirt.colorize(el, fam, currentMode);
+  });
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('btn-' + mode) ||
+              document.getElementById('btn-us') ||
+              document.getElementById('btn-fp');
+  const map = {'orbit':'btn-orbit','sine':'btn-sine','walk':'btn-walk',
+                'random':'btn-random','unit-squared':'btn-us','fourth-power-interval':'btn-fp'};
+  const el = document.getElementById(map[mode]);
+  if (el) el.classList.add('active');
+  recolor();
+}
+
+function showLang(lang) {
+  document.querySelectorAll('.code-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('pane-' + lang).classList.add('active');
+  event.target.classList.add('active');
+}
+
+recolor();
+</script>
 </body>
 </html>
