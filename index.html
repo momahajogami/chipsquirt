@@ -102,9 +102,9 @@
     .code-section {
       max-width: 900px;
       margin: 0 auto;
-      padding: 2rem 2rem 4rem;
+      padding: 2rem 2rem 1rem;
     }
-    .code-section h3 {
+    .section-heading {
       font-size: 0.8rem;
       font-weight: normal;
       color: #333;
@@ -145,7 +145,31 @@
       font-family: 'Courier New', monospace;
       font-size: 0.78rem;
       line-height: 1.6;
-      color: #666;
+    }
+    /* palette notes */
+    .palette-notes {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+    .palette-notes dl {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 0.8rem 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .palette-notes dt {
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #555;
+      padding-top: 0.1rem;
+    }
+    .palette-notes dd {
+      font-size: 0.85rem;
+      color: #444;
+      line-height: 1.6;
+      border-left: 1px solid #1e1e1e;
+      padding-left: 1rem;
     }
     footer {
       text-align: center;
@@ -196,14 +220,14 @@
 </div>
 
 <div class="code-section">
-  <h3>Source Code</h3>
+  <h3 class="section-heading">Source Code</h3>
   <div class="lang-tabs">
     <button class="lang-tab active" onclick="showLang(event, 'js')">JavaScript</button>
     <button class="lang-tab" onclick="showLang(event, 'python')">Python</button>
     <button class="lang-tab" onclick="showLang(event, 'haskell')">Haskell</button>
     <button class="lang-tab" onclick="showLang(event, 'c')">C</button>
   </div>
-  <div id="pane-js" class="code-pane active"><pre><code>/**
+  <div id="pane-js" class="code-pane active"><pre id="pre-js"><code>/**
  * Chipsquirt — per-letter color tinting for HTML headers.
  * Named for Chip Kidd, who understood that design is not decoration.
  *
@@ -411,7 +435,7 @@ if (typeof window !== &#x27;undefined&#x27;) {
     };
 }
 </code></pre></div>
-  <div id="pane-python" class="code-pane"><pre><code>#!/usr/bin/env python3
+  <div id="pane-python" class="code-pane"><pre id="pre-python"><code>#!/usr/bin/env python3
 &quot;&quot;&quot;
 Chipsquirt — per-letter color tinting for HTML headers.
 Named for Chip Kidd, who understood that design is not decoration.
@@ -654,7 +678,7 @@ if __name__ == &#x27;__main__&#x27;:
         print(&#x27;&lt;/div&gt;&lt;hr&gt;&#x27;)
     print(&#x27;&lt;/body&gt;&lt;/html&gt;&#x27;)
 </code></pre></div>
-  <div id="pane-haskell" class="code-pane"><pre><code>-- Chipsquirt — per-letter color tinting for HTML headers.
+  <div id="pane-haskell" class="code-pane"><pre id="pre-haskell"><code>-- Chipsquirt — per-letter color tinting for HTML headers.
 -- Named for Chip Kidd, who understood that design is not decoration.
 --
 -- Each letter gets its own shade — all within the same dark hue family,
@@ -827,7 +851,7 @@ applyToHeaders fam mode phase html tags = foldr applyTag html tags
                 Nothing        -&gt; Nothing
                 Just (pre, suf) -&gt; Just (head s : pre, suf)
 </code></pre></div>
-  <div id="pane-c" class="code-pane"><pre><code>/*
+  <div id="pane-c" class="code-pane"><pre id="pre-c"><code>/*
  * chipsquirt.h — per-letter color tinting for HTML headers.
  * Named for Chip Kidd, who understood that design is not decoration.
  *
@@ -999,6 +1023,20 @@ void cs_colorize(FILE *out, CS_Family fam, CS_Mode mode, double phase,
     }
 }
 </code></pre></div>
+</div>
+
+<div class="palette-notes">
+  <h3 class="section-heading">Palette Sources</h3>
+  <dl>
+    <dt>JavaScript — amber</dt>
+    <dd>Monokai (Wimer Hazenberg, 2006): the canonical dark-background scheme for JS. Amber echoes its keyword gold and the yellow of the ECMAScript logo.</dd>
+    <dt>Python — blue</dt>
+    <dd>Python Software Foundation logo (2006) and IDLE's default syntax coloring. Blue keywords on white are Python's visual signature; inverted here for dark ground.</dd>
+    <dt>Haskell — violet</dt>
+    <dd>The Haskell 98 logo: purple has been Haskell's color since formal standardization. GHCi and most community tooling follows this tradition.</dd>
+    <dt>C — green</dt>
+    <dd>The DEC VT100 terminal (1978): green phosphor on black is the original environment for C. Kernighan and Ritchie wrote for this screen.</dd>
+  </dl>
 </div>
 
 <footer>
@@ -1217,7 +1255,25 @@ if (typeof window !== 'undefined') {
 }
 
 
-var currentMode = 'orbit';
+// ── Language palettes for dark-background code (lightness ~65%) ───────────────
+// Each tuned for readability on #080808, hue drawn from the language's visual heritage.
+var codeAmber  = { hc: 42,  hd: 8,  sat: 68, lc: 65, lr: 5 };  // JS  — Monokai gold
+var codePyBlue = { hc: 210, hd: 10, sat: 58, lc: 65, lr: 5 };  // Py  — PSF logo blue
+var codeHsVio  = { hc: 270, hd: 12, sat: 52, lc: 65, lr: 5 };  // Hs  — Haskell 98 violet
+var codeCGreen = { hc: 140, hd: 10, sat: 48, lc: 60, lr: 5 };  // C   — VT100 phosphor
+
+var currentMode = 'sine';
+var codeColored = {};
+
+function colorizeCode(lang) {
+  if (codeColored[lang]) return;
+  var families = { js: codeAmber, python: codePyBlue, haskell: codeHsVio, c: codeCGreen };
+  var pre = document.getElementById('pre-' + lang);
+  if (pre) {
+    Chipsquirt.colorize(pre, families[lang], 'sine');
+    codeColored[lang] = true;
+  }
+}
 
 function recolor() {
   Chipsquirt.colorize(document.getElementById('title'), Chipsquirt.violet, currentMode);
@@ -1242,9 +1298,11 @@ function showLang(evt, lang) {
   document.querySelectorAll('.lang-tab').forEach(function(t) { t.classList.remove('active'); });
   document.getElementById('pane-' + lang).classList.add('active');
   evt.target.classList.add('active');
+  colorizeCode(lang);
 }
 
 recolor();
+colorizeCode('js');
 </script>
 </body>
 </html>
