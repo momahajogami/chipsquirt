@@ -6,21 +6,17 @@
   <title>Chipsquirt</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       background: #0d0d0d;
       color: #bbb;
       font-family: Georgia, serif;
       min-height: 100vh;
-      padding: 0;
     }
-
     header {
       text-align: center;
       padding: 4rem 2rem 2rem;
       border-bottom: 1px solid #1e1e1e;
     }
-
     h1 {
       font-size: clamp(3.5rem, 10vw, 7rem);
       font-weight: normal;
@@ -29,7 +25,6 @@
       user-select: none;
       margin-bottom: 0.6rem;
     }
-
     .tagline {
       font-size: 0.85rem;
       color: #444;
@@ -37,7 +32,6 @@
       text-transform: uppercase;
       margin-bottom: 1.5rem;
     }
-
     .about {
       font-size: 1rem;
       color: #666;
@@ -45,16 +39,8 @@
       margin: 0 auto 1.5rem;
       line-height: 1.7;
     }
-
-    .about a {
-      color: #555;
-      text-decoration: none;
-      border-bottom: 1px solid #333;
-    }
-
+    .about a { color: #555; text-decoration: none; border-bottom: 1px solid #333; }
     .about a:hover { color: #999; border-color: #666; }
-
-    /* ── Mode controls ── */
     .controls {
       display: flex;
       gap: 0.5rem;
@@ -64,7 +50,6 @@
       border-bottom: 1px solid #1a1a1a;
       background: #0a0a0a;
     }
-
     .controls label {
       font-size: 0.72rem;
       color: #333;
@@ -73,7 +58,6 @@
       align-self: center;
       margin-right: 0.5rem;
     }
-
     .ctrl-btn {
       background: none;
       border: 1px solid #222;
@@ -86,11 +70,8 @@
       transition: all 0.15s;
       border-radius: 2px;
     }
-
     .ctrl-btn:hover { border-color: #555; color: #999; }
     .ctrl-btn.active { border-color: #666; color: #ccc; background: #111; }
-
-    /* ── Families showcase ── */
     .showcase {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -98,23 +79,19 @@
       background: #111;
       border-bottom: 1px solid #1a1a1a;
     }
-
     .family-cell {
       background: #0d0d0d;
       padding: 1.5rem 1.5rem 1rem;
       cursor: pointer;
       transition: background 0.15s;
     }
-
     .family-cell:hover { background: #111; }
-
     .family-cell h2 {
       font-size: 1.3rem;
       font-weight: normal;
       margin-bottom: 0.3rem;
       user-select: none;
     }
-
     .family-cell .fname {
       font-size: 0.65rem;
       color: #333;
@@ -122,14 +99,11 @@
       text-transform: uppercase;
       font-family: monospace;
     }
-
-    /* ── Code browser ── */
     .code-section {
       max-width: 900px;
       margin: 0 auto;
       padding: 2rem 2rem 4rem;
     }
-
     .code-section h3 {
       font-size: 0.8rem;
       font-weight: normal;
@@ -139,14 +113,12 @@
       margin-bottom: 1.2rem;
       margin-top: 2.5rem;
     }
-
     .lang-tabs {
       display: flex;
       gap: 0;
       border-bottom: 1px solid #1e1e1e;
       margin-bottom: 1.5rem;
     }
-
     .lang-tab {
       background: none;
       border: none;
@@ -160,18 +132,10 @@
       transition: all 0.15s;
       margin-bottom: -1px;
     }
-
     .lang-tab:hover { color: #888; }
     .lang-tab.active { color: #ccc; border-bottom-color: #555; }
-
-    .code-pane {
-      display: none;
-    }
-
-    .code-pane.active {
-      display: block;
-    }
-
+    .code-pane { display: none; }
+    .code-pane.active { display: block; }
     pre {
       background: #080808;
       border: 1px solid #1a1a1a;
@@ -183,7 +147,6 @@
       line-height: 1.6;
       color: #666;
     }
-
     footer {
       text-align: center;
       padding: 2rem;
@@ -192,7 +155,6 @@
       color: #2a2a2a;
       letter-spacing: 0.1em;
     }
-
     footer a { color: #333; text-decoration: none; }
     footer a:hover { color: #666; }
   </style>
@@ -225,24 +187,22 @@
 </div>
 
 <div class="showcase" id="showcase">
-  <div class="family-cell" onclick="recolor()"><h2 data-family="violet">Mathematics</h2><span class="fname">violet</span></div>
-  <div class="family-cell" onclick="recolor()"><h2 data-family="teal">Navigation</h2><span class="fname">teal</span></div>
-  <div class="family-cell" onclick="recolor()"><h2 data-family="amber">Candlelight</h2><span class="fname">amber</span></div>
-  <div class="family-cell" onclick="recolor()"><h2 data-family="magenta">Pressured</h2><span class="fname">magenta</span></div>
-  <div class="family-cell" onclick="recolor()"><h2 data-family="slate">Lapidary</h2><span class="fname">slate</span></div>
-  <div class="family-cell" onclick="recolor()"><h2 data-family="forest">Patient</h2><span class="fname">forest</span></div>
+  <div class="family-cell"><h2 data-family="violet">Mathematics</h2><span class="fname">violet</span></div>
+  <div class="family-cell"><h2 data-family="teal">Navigation</h2><span class="fname">teal</span></div>
+  <div class="family-cell"><h2 data-family="amber">Candlelight</h2><span class="fname">amber</span></div>
+  <div class="family-cell"><h2 data-family="magenta">Pressured</h2><span class="fname">magenta</span></div>
+  <div class="family-cell"><h2 data-family="slate">Lapidary</h2><span class="fname">slate</span></div>
+  <div class="family-cell"><h2 data-family="forest">Patient</h2><span class="fname">forest</span></div>
 </div>
 
 <div class="code-section">
   <h3>Source Code</h3>
-
   <div class="lang-tabs">
-    <button class="lang-tab active" onclick="showLang('js')">JavaScript</button>
-    <button class="lang-tab" onclick="showLang('python')">Python</button>
-    <button class="lang-tab" onclick="showLang('haskell')">Haskell</button>
-    <button class="lang-tab" onclick="showLang('c')">C</button>
+    <button class="lang-tab active" onclick="showLang(event, 'js')">JavaScript</button>
+    <button class="lang-tab" onclick="showLang(event, 'python')">Python</button>
+    <button class="lang-tab" onclick="showLang(event, 'haskell')">Haskell</button>
+    <button class="lang-tab" onclick="showLang(event, 'c')">C</button>
   </div>
-
   <div id="pane-js" class="code-pane active"><pre><code>/**
  * Chipsquirt — per-letter color tinting for HTML headers.
  * Named for Chip Kidd, who understood that design is not decoration.
@@ -1043,14 +1003,11 @@ void cs_colorize(FILE *out, CS_Family fam, CS_Mode mode, double phase,
 
 <footer>
   <a href="https://github.com/momahajogami/chipsquirt">github.com/momahajogami/chipsquirt</a>
-  &nbsp;·&nbsp;
-  named for chip kidd
-  &nbsp;·&nbsp;
+  &nbsp;·&nbsp; named for chip kidd &nbsp;·&nbsp;
   <a href="https://github.com/momahajogami">momahajogami</a>
 </footer>
 
 <script>
-// ── Chipsquirt inlined ────────────────────────────────────────────────────────
 /**
  * Chipsquirt — per-letter color tinting for HTML headers.
  * Named for Chip Kidd, who understood that design is not decoration.
@@ -1105,14 +1062,14 @@ function clamp(lo, hi, x) { return Math.max(lo, Math.min(hi, x)); }
 
 // ── Color families ────────────────────────────────────────────────────────────
 
-export const teal    = { hc: 172, hd: 12, sat: 70, lc: 28, lr: 8 }; // oceanic, cool
-export const magenta = { hc: 312, hd: 10, sat: 65, lc: 26, lr: 8 }; // warm, pressured
-export const amber   = { hc:  36, hd:  8, sat: 75, lc: 28, lr: 8 }; // candlelit, ancient
-export const violet  = { hc: 268, hd: 14, sat: 60, lc: 26, lr: 8 }; // nocturnal, mathematical
-export const slate   = { hc: 215, hd:  8, sat: 40, lc: 28, lr: 8 }; // formal, lapidary
-export const forest  = { hc: 140, hd: 10, sat: 60, lc: 25, lr: 8 }; // earthy, patient
+const teal    = { hc: 172, hd: 12, sat: 70, lc: 28, lr: 8 }; // oceanic, cool
+const magenta = { hc: 312, hd: 10, sat: 65, lc: 26, lr: 8 }; // warm, pressured
+const amber   = { hc:  36, hd:  8, sat: 75, lc: 28, lr: 8 }; // candlelit, ancient
+const violet  = { hc: 268, hd: 14, sat: 60, lc: 26, lr: 8 }; // nocturnal, mathematical
+const slate   = { hc: 215, hd:  8, sat: 40, lc: 28, lr: 8 }; // formal, lapidary
+const forest  = { hc: 140, hd: 10, sat: 60, lc: 25, lr: 8 }; // earthy, patient
 
-export const FAMILIES = { teal, magenta, amber, violet, slate, forest };
+const FAMILIES = { teal, magenta, amber, violet, slate, forest };
 
 // ── Per-letter color ──────────────────────────────────────────────────────────
 
@@ -1184,7 +1141,7 @@ function letterColor(i, fam, mode, phase, walkState) {
  * Colorize a plain text string, returning an HTML string of <span> elements.
  * Whitespace is preserved as-is.
  */
-export function colorizeText(text, fam, mode = 'orbit', seed = null) {
+function colorizeText(text, fam, mode = 'orbit', seed = null) {
     const phase = seed !== null ? (seed * 1.618033) % (Math.PI * 2) : Math.random() * Math.PI * 2;
     const walkState = { h: fam.hc, l: fam.lc };
     let letterIdx = 0;
@@ -1202,7 +1159,7 @@ export function colorizeText(text, fam, mode = 'orbit', seed = null) {
  * Colorize all text in a DOM element in-place.
  * Walks text nodes; leaves existing child elements untouched.
  */
-export function colorize(el, fam, mode = 'orbit') {
+function colorize(el, fam, mode = 'orbit') {
     const phase = Math.random() * Math.PI * 2;
     const walkState = { h: fam.hc, l: fam.lc };
     let letterIdx = 0;
@@ -1231,7 +1188,7 @@ export function colorize(el, fam, mode = 'orbit') {
 /**
  * Apply one color family to all matching header elements on the page.
  */
-export function applyToHeaders(fam, mode = 'orbit', levels = ['h2']) {
+function applyToHeaders(fam, mode = 'orbit', levels = ['h2']) {
     levels.forEach(tag => {
         document.querySelectorAll(tag).forEach(el => colorize(el, fam, mode));
     });
@@ -1240,7 +1197,7 @@ export function applyToHeaders(fam, mode = 'orbit', levels = ['h2']) {
 /**
  * Apply a different color family to each header, cycling through all families.
  */
-export function applyCycle(mode = 'orbit', levels = ['h2']) {
+function applyCycle(mode = 'orbit', levels = ['h2']) {
     const families = Object.values(FAMILIES);
     let idx = 0;
     levels.forEach(tag => {
@@ -1259,36 +1216,32 @@ if (typeof window !== 'undefined') {
     };
 }
 
-// ── Demo controls ─────────────────────────────────────────────────────────────
 
-let currentMode = 'orbit';
+var currentMode = 'orbit';
 
 function recolor() {
   Chipsquirt.colorize(document.getElementById('title'), Chipsquirt.violet, currentMode);
-  document.querySelectorAll('#showcase h2').forEach(el => {
-    const fam = Chipsquirt[el.dataset.family] || Chipsquirt.violet;
+  document.querySelectorAll('#showcase h2').forEach(function(el) {
+    var fam = Chipsquirt[el.dataset.family] || Chipsquirt.violet;
     Chipsquirt.colorize(el, fam, currentMode);
   });
 }
 
 function setMode(mode) {
   currentMode = mode;
-  document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
-  const btn = document.getElementById('btn-' + mode) ||
-              document.getElementById('btn-us') ||
-              document.getElementById('btn-fp');
-  const map = {'orbit':'btn-orbit','sine':'btn-sine','walk':'btn-walk',
-                'random':'btn-random','unit-squared':'btn-us','fourth-power-interval':'btn-fp'};
-  const el = document.getElementById(map[mode]);
+  document.querySelectorAll('.ctrl-btn').forEach(function(b) { b.classList.remove('active'); });
+  var map = {'orbit':'btn-orbit','sine':'btn-sine','walk':'btn-walk',
+              'random':'btn-random','unit-squared':'btn-us','fourth-power-interval':'btn-fp'};
+  var el = document.getElementById(map[mode]);
   if (el) el.classList.add('active');
   recolor();
 }
 
-function showLang(lang) {
-  document.querySelectorAll('.code-pane').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active'));
+function showLang(evt, lang) {
+  document.querySelectorAll('.code-pane').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.lang-tab').forEach(function(t) { t.classList.remove('active'); });
   document.getElementById('pane-' + lang).classList.add('active');
-  event.target.classList.add('active');
+  evt.target.classList.add('active');
 }
 
 recolor();
