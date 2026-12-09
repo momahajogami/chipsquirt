@@ -114,6 +114,14 @@ function letterColor(i, fam, mode, phase, walkState) {
             return `rgb(${r},${g},${b})`;
         }
 
+        case 'pastel-rainbow': {
+            // A faint rainbow cycling through all hues at high lightness.
+            // For near-white or neutral text: barely-there spectral shimmer.
+            // You'd almost deny it's there — but once you see it, you can't unsee it.
+            const h = (i * 23 + phase * 57) % 360;
+            return `hsl(${h.toFixed(1)},22%,88%)`;
+        }
+
         case 'orbit':
         default: {
             const h = hc + hd * Math.sin(i * FREQ + phase);
