@@ -114,6 +114,15 @@ function letterColor(i, fam, mode, phase, walkState) {
             return `rgb(${r},${g},${b})`;
         }
 
+        case 'wiggle-hue': {
+            // Pure hue oscillation: saturation and lightness are held constant.
+            // Only the hue moves, tracing a sine wave around hue_center.
+            // Amplitude: fam.hd (degrees). Frequency: fam.freq ?? FREQ.
+            const freq_wh = fam.freq !== undefined ? fam.freq : FREQ;
+            const h = hc + hd * Math.sin(i * freq_wh + phase);
+            return `hsl(${h.toFixed(1)},${sat}%,${lc}%)`;
+        }
+
         case 'pastel-rainbow': {
             // A faint rainbow cycling through all hues at high lightness.
             // For near-white or neutral text: barely-there spectral shimmer.
