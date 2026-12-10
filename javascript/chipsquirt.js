@@ -128,7 +128,7 @@ function letterColor(i, fam, mode, phase, walkState) {
             // For near-white or neutral text: barely-there spectral shimmer.
             // You'd almost deny it's there — but once you see it, you can't unsee it.
             const h = (i * 23 + phase * 57) % 360;
-            return `hsl(${h.toFixed(1)},22%,88%)`;
+            return `hsl(${h.toFixed(1)},38%,82%)`;
         }
 
         case 'orbit':
