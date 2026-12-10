@@ -207,6 +207,7 @@
   <button class="ctrl-btn" id="btn-random" onclick="setMode('random')">random</button>
   <button class="ctrl-btn" id="btn-us"     onclick="setMode('unit-squared')">unit²</button>
   <button class="ctrl-btn" id="btn-fp"     onclick="setMode('fourth-power-interval')">x⁴</button>
+  <button class="ctrl-btn" id="btn-pr"     onclick="setMode('pastel-rainbow')">pastel ✦</button>
   <button class="ctrl-btn" onclick="recolor()">↺ recolor</button>
 </div>
 
@@ -1171,6 +1172,13 @@ function letterColor(i, fam, mode, phase, walkState) {
             return `rgb(${r},${g},${b})`;
         }
 
+        case 'pastel-rainbow': {
+            // Faint rainbow cycling through all hues at high lightness.
+            // For near-white text: barely-there spectral shimmer.
+            const h = (i * 23 + phase * 57) % 360;
+            return `hsl(${h.toFixed(1)},22%,88%)`;
+        }
+
         case 'orbit':
         default: {
             const h = hc + hd * Math.sin(i * FREQ + phase);
@@ -1302,12 +1310,13 @@ function applyChipsquirtToHighlighted(codeEl) {
     var parentEl = tn.parentElement;
     var color = window.getComputedStyle(parentEl).color;
     var m = color.match(/[0-9]+/g);
-    var hc = 200, sat = 40, lc = 55; // fallback: neutral blue-gray
+    var hc = 200, sat = 40, lc = 55, nearWhite = false; // fallback
     if (m && m.length >= 3) {
       var hsl = rgbToHsl(parseInt(m[0]), parseInt(m[1]), parseInt(m[2]));
       hc  = hsl[0];
       sat = Math.min(Math.max(hsl[1], 20), 90);
       lc  = Math.min(Math.max(hsl[2], 30), 72);
+      nearWhite = (hsl[2] > 70 && hsl[1] < 25);
     }
     var hd = 10, lr = 6;
 
@@ -1317,9 +1326,15 @@ function applyChipsquirtToHighlighted(codeEl) {
       if (/\s/.test(ch)) {
         result += ch;
       } else {
-        var h = hc + hd * Math.sin(letterIdx * FREQ * 0.71 + phase);
-        var l = Math.max(20, Math.min(78, lc + lr * Math.sin(letterIdx * FREQ + phase + 1.0)));
-        var col = 'hsl(' + h.toFixed(1) + ',' + sat.toFixed(0) + '%,' + l.toFixed(1) + '%)';
+        var col;
+        if (nearWhite) {
+          var rh = (letterIdx * 23 + phase * 57) % 360;
+          col = 'hsl(' + rh.toFixed(1) + ',22%,88%)';
+        } else {
+          var h = hc + hd * Math.sin(letterIdx * FREQ * 0.71 + phase);
+          var l = Math.max(20, Math.min(78, lc + lr * Math.sin(letterIdx * FREQ + phase + 1.0)));
+          col = 'hsl(' + h.toFixed(1) + ',' + sat.toFixed(0) + '%,' + l.toFixed(1) + '%)';
+        }
         var esc = ch.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
         result += '<span style="color:' + col + '">' + esc + '</span>';
         letterIdx++;
@@ -1366,7 +1381,7 @@ function setMode(mode) {
   currentMode = mode;
   document.querySelectorAll('.ctrl-btn').forEach(function(b) { b.classList.remove('active'); });
   var map = {'orbit':'btn-orbit','sine':'btn-sine','walk':'btn-walk',
-              'random':'btn-random','unit-squared':'btn-us','fourth-power-interval':'btn-fp'};
+              'random':'btn-random','unit-squared':'btn-us','fourth-power-interval':'btn-fp','pastel-rainbow':'btn-pr'};
   var el = document.getElementById(map[mode]);
   if (el) el.classList.add('active');
   recolor();
