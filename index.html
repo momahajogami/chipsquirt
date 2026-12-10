@@ -207,6 +207,7 @@
   <button class="ctrl-btn" id="btn-random" onclick="setMode('random')">random</button>
   <button class="ctrl-btn" id="btn-us"     onclick="setMode('unit-squared')">unit²</button>
   <button class="ctrl-btn" id="btn-fp"     onclick="setMode('fourth-power-interval')">x⁴</button>
+  <button class="ctrl-btn" id="btn-wh"     onclick="setMode('wiggle-hue')">wiggle-hue</button>
   <button class="ctrl-btn" id="btn-pr"     onclick="setMode('pastel-rainbow')">pastel ✦</button>
   <button class="ctrl-btn" onclick="recolor()">↺ recolor</button>
 </div>
@@ -1172,6 +1173,14 @@ function letterColor(i, fam, mode, phase, walkState) {
             return `rgb(${r},${g},${b})`;
         }
 
+        case 'wiggle-hue': {
+            // Pure hue oscillation: saturation and lightness are held constant.
+            // Only the hue moves, tracing a sine wave around hue_center.
+            const freq_wh = fam.freq !== undefined ? fam.freq : FREQ;
+            const h = hc + hd * Math.sin(i * freq_wh + phase);
+            return `hsl(${h.toFixed(1)},${sat}%,${lc}%)`;
+        }
+
         case 'pastel-rainbow': {
             // Faint rainbow cycling through all hues at high lightness.
             // For near-white text: barely-there spectral shimmer.
@@ -1381,7 +1390,7 @@ function setMode(mode) {
   currentMode = mode;
   document.querySelectorAll('.ctrl-btn').forEach(function(b) { b.classList.remove('active'); });
   var map = {'orbit':'btn-orbit','sine':'btn-sine','walk':'btn-walk',
-              'random':'btn-random','unit-squared':'btn-us','fourth-power-interval':'btn-fp','pastel-rainbow':'btn-pr'};
+              'random':'btn-random','unit-squared':'btn-us','fourth-power-interval':'btn-fp','pastel-rainbow':'btn-pr','wiggle-hue':'btn-wh'};
   var el = document.getElementById(map[mode]);
   if (el) el.classList.add('active');
   recolor();
